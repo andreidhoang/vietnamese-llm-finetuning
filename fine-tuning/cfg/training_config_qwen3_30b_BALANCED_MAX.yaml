@@ -1,0 +1,104 @@
+# Qwen3-30B-A3B BALANCED MAX Configuration
+# BALANCE SPEED + QUALITY - Best of both worlds
+# Uses idle 20GB VRAM for optimal speed/quality tradeoff
+
+# Model Configuration
+model:
+  name: "unsloth/qwen3-30b-a3b"
+  max_seq_length: 3072  # ⬆️ Balanced increase (50% more context)
+  dtype: null
+  load_in_4bit: true
+
+# LoRA Configuration
+lora:
+  r: 64
+  lora_alpha: 128
+  lora_dropout: 0.0
+  bias: "none"
+  use_gradient_checkpointing: "unsloth"
+  random_state: 42
+  use_rslora: false
+  loftq_config: null
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+# Training Hyperparameters
+training:
+  train_data_path: "/workspace/training_data_phase1/train"
+  val_data_path: "/workspace/training_data_phase1/val"
+
+  num_train_epochs: 1
+  per_device_train_batch_size: 36  # ⬆️ Balanced increase (+12.5% vs original)
+  per_device_eval_batch_size: 16
+  gradient_accumulation_steps: 1
+
+  learning_rate: 0.00012
+  weight_decay: 0.01
+  warmup_steps: 150
+  max_grad_norm: 1.0
+  optim: "adamw_8bit"
+  lr_scheduler_type: "cosine"
+
+  bf16: true
+  fp16: false
+
+  logging_steps: 10
+
+  # No eval during training
+  evaluation_strategy: "no"
+  eval_steps: 1000
+  eval_on_start: false
+
+  # Checkpointing
+  save_strategy: "steps"
+  save_steps: 1000
+  save_total_limit: 5
+  load_best_model_at_end: false
+  metric_for_best_model: "eval_loss"
+  greater_is_better: false
+
+  output_dir: "/workspace/outputs/qwen3-30b-vietnamese-BALANCED-MAX"
+  run_name: "qwen3-30b-balanced-batch36-seq3k"
+
+  dataloader_num_workers: 8
+  group_by_length: true
+
+  seed: 42
+
+# Wandb
+wandb:
+  enabled: true
+  project: "qwen3-30b-vietnamese-leaderboard"
+  entity: null
+  name: "qwen3-30b-balanced-batch36-seq3k"
+  tags:
+    - qwen3
+    - balanced
+    - batch-36
+    - seq-3072
+    - recommended
+  notes: "BALANCED MAX CONFIG - Batch 36 Seq 3072 - Optimal speed and quality balance - Training time approx 47 hours"
+
+# Data Processing
+data:
+  text_column: "text"
+  packing: true
+  max_seq_length: 3072  # ⬆️ Sweet spot for Vietnamese instructions
+
+# Hardware Optimization
+hardware:
+  gradient_checkpointing: true
+  use_unsloth: true
+
+# Performance Estimates:
+# VRAM: ~92 GB / 95 GB (maxed safely)
+# Speed: 8,905 steps × 19s ≈ 169,195s ≈ 47 hours ≈ 2.0 days
+# Quality: BETTER (3K context handles most long-form Vietnamese)
+# Throughput: 36 samples/step vs 32 (+12.5%)
+# Sweet Spot: ⭐ Best overall value

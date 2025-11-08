@@ -1,0 +1,27 @@
+# Core Dependencies
+datasets>=2.14.0
+jsonlines>=3.1.0
+huggingface-hub>=0.16.0
+pyarrow>=12.0.0
+tqdm>=4.65.0
+psutil>=5.9.0
+
+# PyTorch (use nightly for Blackwell GPU support)
+torch>=2.7.0
+torchvision>=0.22.0
+transformers>=4.28.0
+tokenizers>=0.13.3
+tiktoken
+
+# Training & Optimization
+wandb>=0.15.0
+unsloth
+flash-attn>=2.5.0
+xformers>=0.0.28
+
+# Additional Training Tools
+accelerate>=0.34.1
+trl>=0.18.2
+peft>=0.7.1
+bitsandbytes>=0.45.5
+sentencepiece>=0.2.0

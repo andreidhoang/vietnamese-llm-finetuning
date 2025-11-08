@@ -1,0 +1,331 @@
+# Vietnamese LLM Fine-tuning Project - .gitignore
+
+# ============================================================================
+# Large Model and Data Directories (exclude from Git)
+# ============================================================================
+
+# Training outputs (checkpoints, merged models, LoRA adapters)
+outputs/
+checkpoints/
+models/
+*.safetensors
+*.bin
+
+# Training data (too large for Git - provide download scripts instead)
+training_data_phase1/
+vn-llm-datasets/
+vietnamese-eval-datasets/
+vietnamese-eval-pipeline/
+data/processed/
+data/downloaded/
+*.arrow
+*.parquet
+
+# HuggingFace cache
+.cache/
+huggingface_cache/
+transformers_cache/
+
+# Weights & Biases experiment tracking
+wandb/
+*.wandb
+
+# ============================================================================
+# Python
+# ============================================================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# PEP 582
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+*.env
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# ============================================================================
+# IDEs and Editors
+# ============================================================================
+
+# Claude Code
+.claude/
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+
+# ============================================================================
+# Machine Learning / Deep Learning Specific
+# ============================================================================
+
+# Compiled caches (Unsloth, PyTorch)
+unsloth_compiled_cache/
+torch_extensions/
+*.pt
+*.pth
+
+# TensorBoard
+runs/
+logs/
+tensorboard/
+
+# MLflow
+mlruns/
+
+# DVC
+.dvc/
+*.dvc
+
+# ============================================================================
+# Operating System Files
+# ============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ============================================================================
+# Project Specific
+# ============================================================================
+
+# Documentation (internal development docs)
+docs/
+
+# Internal status and release tracking files
+OPEN_SOURCE_STATUS.md
+RELEASE_INSTRUCTIONS.md
+
+# One-time publishing scripts (upload already complete)
+upload_to_hf.py
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Compressed files (datasets should be downloaded via scripts)
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# Large JSON/JSONL files (raw datasets)
+data/*.jsonl
+data/*.json
+
+# Evaluation results (can be regenerated)
+results/
+eval_results/
+
+# Screenshots and media (if accidentally added)
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp4
+*.mov
+
+# Secrets and credentials
+.secrets/
+credentials/
+*.key
+*.pem
+*.crt
+*.cer
+*.p12
+api_keys.txt
+secrets.yaml
+
+# ============================================================================
+# Files to KEEP in Git (exceptions to above rules)
+# ============================================================================
+
+# Keep example configuration files
+!configs/**/*.yaml
+!configs/**/*.json
+
+# Keep small sample data (if any)
+!examples/data/*.json
+!examples/data/*.jsonl

@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Vietnamese LLM Fine-Tuning with Qwen3-30B"
+abstract: "High-performance Vietnamese language model fine-tuning using Qwen3-30B-A3B with LoRA on 327K instruction samples. Includes complete training pipeline, VMLU benchmark evaluation, and comprehensive documentation."
+authors:
+  - name: "Vietnamese LLM Project"
+    email: "danghuy19990804@gmail.com"
+repository-code: "https://github.com/andreidhoang/vietnamese-llm-finetuning"
+url: "https://github.com/andreidhoang/vietnamese-llm-finetuning"
+license: Apache-2.0
+version: 1.0.0
+date-released: 2025-11-08
+keywords:
+  - Vietnamese
+  - LLM
+  - Large Language Model
+  - Fine-tuning
+  - Qwen
+  - LoRA
+  - Instruction Tuning
+  - VMLU
+  - Unsloth
+  - Natural Language Processing
+  - Machine Learning
+references:
+  - type: software
+    title: "Qwen3: A Large Language Model"
+    authors:
+      - name: "Qwen Team"
+    institution:
+      name: "Alibaba Cloud"
+    url: "https://github.com/QwenLM/Qwen"
+
+  - type: software
+    title: "Unsloth: Fast LLM Fine-tuning"
+    authors:
+      - name: "Unsloth AI"
+    url: "https://github.com/unslothai/unsloth"
+
+  - type: dataset
+    title: "Vietnamese OpenOrca"
+    authors:
+      - name: "5CD-AI"
+    url: "https://huggingface.co/datasets/5CD-AI/Vietnamese-openorca-2"
+
+  - type: dataset
+    title: "VILM Vietnamese Instruction Dataset"
+    authors:
+      - name: "VILM Project"
+    url: "https://huggingface.co/datasets/vilm/viet-instruct-v2"
+
+  - type: dataset
+    title: "VMLU Benchmark"
+    authors:
+      - name: "Vietnamese NLP Community"
+    url: "https://huggingface.co/datasets/tridm/VMLU"

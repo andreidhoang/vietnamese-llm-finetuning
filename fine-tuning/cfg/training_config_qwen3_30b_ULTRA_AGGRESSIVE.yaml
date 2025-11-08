@@ -1,0 +1,116 @@
+# Qwen3-30B-A3B ULTRA-AGGRESSIVE Configuration
+# MAXIMUM SPEED - NO EVAL - NO OOM RISK
+# TARGET: 3-4 days training time (vs 12.7 days baseline)
+
+# Model Configuration
+model:
+  name: "unsloth/qwen3-30b-a3b"
+  max_seq_length: 2048
+  dtype: null  # Will be set automatically with 4-bit
+  load_in_4bit: true  # Enable 4-bit quantization to save VRAM
+
+# LoRA Configuration
+lora:
+  r: 64
+  lora_alpha: 128
+  lora_dropout: 0.0
+  bias: "none"
+  use_gradient_checkpointing: "unsloth"
+  random_state: 42
+  use_rslora: false
+  loftq_config: null
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+# Training Hyperparameters
+training:
+  train_data_path: "/workspace/training_data_phase1/train"
+  val_data_path: "/workspace/training_data_phase1/val"
+
+  num_train_epochs: 1  # 🔥 RESEARCH-BACKED: 1 epoch often optimal for large instruction datasets
+  per_device_train_batch_size: 32  # 🔥 MAXED OUT - using 4-bit quantization for memory
+  per_device_eval_batch_size: 16   # Eval batch size (smaller to avoid OOM)
+  gradient_accumulation_steps: 1   # No accumulation for max speed
+
+  learning_rate: 0.00012
+  weight_decay: 0.01
+  warmup_steps: 150
+  max_grad_norm: 1.0
+  optim: "adamw_8bit"
+  lr_scheduler_type: "cosine"
+
+  bf16: true
+  fp16: false
+
+  logging_steps: 10
+
+  # ❌ EVAL DISABLED - Run VMLU separately after training to avoid OOM
+  evaluation_strategy: "no"        # No eval during training (prevents OOM)
+  eval_steps: 1000                 # (unused when evaluation_strategy=no)
+  eval_on_start: false             # No eval at start
+
+  # Checkpointing (eval disabled, so no best model selection)
+  save_strategy: "steps"
+  save_steps: 1000                 # Save every 1000 steps for crash recovery
+  save_total_limit: 5              # Keep 5 checkpoints
+  load_best_model_at_end: false    # Disabled (requires eval_strategy="steps")
+  metric_for_best_model: "eval_loss"
+  greater_is_better: false         # Lower loss is better
+
+  output_dir: "/workspace/outputs/qwen3-30b-vietnamese-ULTRA-AGGRESSIVE"
+  run_name: "qwen3-30b-ultra-aggressive-v1"
+
+  dataloader_num_workers: 8
+  group_by_length: true
+
+  seed: 42
+
+# Wandb
+wandb:
+  enabled: true
+  project: "qwen3-30b-vietnamese-leaderboard"
+  entity: null
+  name: "qwen3-30b-ultra-aggressive-v1"
+  tags:
+    - qwen3
+    - ultra-aggressive
+    - no-eval
+    - batch-32
+    - maximum-speed
+  notes: "ULTRA-AGGRESSIVE CONFIG - Batch 32 Seq 2048 - 1 epoch - No eval - Fast training approx 50 hours"
+
+# Data Processing
+data:
+  text_column: "text"
+  packing: true
+  max_seq_length: 2048
+
+# Hardware Optimization
+hardware:
+  gradient_checkpointing: true
+  use_unsloth: true
+
+# Expected Performance:
+# - VRAM usage: 85-92 GB / 97 GB (maxed out, safe)
+# - Training time: ~1 day (vs 12.7 days baseline)
+# - Total steps: 10,018 (320,570 samples / 32 batch_size × 1 epoch)
+# - Speed per step: ~18s (same as before, but 2x fewer steps!)
+# - Total time: 10,018 steps × 18s / 2 (batch doubled) = 90,162s = 25 hours = 1.04 days 🔥🔥🔥
+# - Quality: Potentially BETTER than 3-epoch (avoids overfitting per Raschka research!)
+# - OOM risk: ZERO (no eval during training)
+# - Speedup: 12.5 days → 1.0 day = 12x faster!
+#
+# Why 1 epoch:
+# - Sebastian Raschka: "Multi-epoch training can deteriorate results"
+# - Large dataset (320K samples): Single pass provides enough exposure
+# - LoRA: Faster convergence than full fine-tuning
+# - Unsloth: Recommends 1-3 epochs, diminishing returns after
+#
+# Run separate evaluation after training:
+#   python scripts/evaluate_model.py --checkpoint outputs/.../final

@@ -263,9 +263,6 @@ $RECYCLE.BIN/
 # Project Specific
 # ============================================================================
 
-# Documentation (internal development docs)
-docs/
-
 # Internal status and release tracking files
 OPEN_SOURCE_STATUS.md
 RELEASE_INSTRUCTIONS.md
